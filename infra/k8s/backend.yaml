@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: learngraph
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: backend }
+  template:
+    metadata:
+      labels: { app: backend }
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: /api/metrics
+        prometheus.io/port: "4000"
+    spec:
+      containers:
+        - name: backend
+          image: ghcr.io/YOUR_GH_USER/learngraph-backend:latest
+          ports: [{ containerPort: 4000 }]
+          envFrom:
+            - secretRef: { name: learngraph-secrets }
+          env:
+            - { name: PORT, value: "4000" }
+            - { name: EVENTS_DRIVER, value: "kafka" }
+            - { name: AI_PROVIDER, value: "anthropic" }
+          readinessProbe:
+            httpGet: { path: /api/health, port: 4000 }
+            initialDelaySeconds: 10
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { cpu: 500m, memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: learngraph
+spec:
+  selector: { app: backend }
+  ports: [{ port: 80, targetPort: 4000 }]

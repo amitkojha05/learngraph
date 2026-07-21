@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ink text-body font-sans antialiased;
+  }
+  h1, h2, h3 { @apply font-display; }
+  :focus-visible { outline: 2px solid #8B7CFF; outline-offset: 2px; border-radius: 4px; }
+}
+
+@layer components {
+  .card { @apply bg-panel border border-line rounded-2xl p-5; }
+  .eyebrow { @apply font-mono text-[11px] tracking-[0.18em] uppercase text-mut; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium border border-line bg-panel hover:border-accent/60 transition-colors disabled:opacity-40 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-accent text-ink border-transparent hover:bg-accent/85 hover:border-transparent; }
+  .input { @apply w-full rounded-xl bg-ink border border-line px-3 py-2 text-sm placeholder:text-mut/70 focus:border-accent focus:outline-none; }
+  .badge { @apply font-mono text-[11px] px-2 py-0.5 rounded-md border; }
+}
+
+/* Signature: prerequisite edges pulse like synapses */
+.edge {
+  stroke-dasharray: 6 5;
+  animation: synapse 1.6s linear infinite;
+}
+@keyframes synapse {
+  to { stroke-dashoffset: -22; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edge { animation: none; }
+  * { transition: none !important; }
+}

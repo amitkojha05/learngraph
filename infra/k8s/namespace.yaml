@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: learngraph
+---
+# Create this secret before applying backend.yaml:
+# kubectl -n learngraph create secret generic learngraph-secrets \
+#   --from-literal=DATABASE_URL='postgresql://...' \
+#   --from-literal=NEO4J_URI='neo4j+s://...' \
+#   --from-literal=NEO4J_USER='neo4j' \
+#   --from-literal=NEO4J_PASSWORD='...' \
+#   --from-literal=REDIS_URL='rediss://...' \
+#   --from-literal=KAFKA_BROKERS='...' \
+#   --from-literal=JWT_SECRET='...' \
+#   --from-literal=ANTHROPIC_API_KEY='...'
